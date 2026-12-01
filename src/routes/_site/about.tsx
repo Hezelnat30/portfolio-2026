@@ -1,3 +1,4 @@
+import AboutHighlights from '@/features/about/components/about-highlights'
 import HoverPhotoCard from '@/features/about/components/hover-photo-card'
 import SkillsMarquee from '@/features/about/components/skills-marque'
 import { SOCIAL_ICONS } from '@/features/about/components/social-icons'
@@ -70,7 +71,7 @@ function IntroCard() {
           <a
             href="/cv-justine.pdf"
             download
-            className="flex items-center justify-between gap-3 rounded-full border-2 border-ink bg-peach px-5.5 py-3 text-[0.9375rem] font-semibold transition-colors hover:bg-amber focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-wine"
+            className="flex items-center justify-between gap-3 rounded-full border-2 border-ink bg-peach px-5.5 py-3 text-[0.9375rem] font-semibold transition-all hover:bg-amber focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-wine"
           >
             Download CV
             <svg {...ICON_PROPS} className="size-5">
@@ -82,17 +83,31 @@ function IntroCard() {
         <div className="flex flex-col gap-5">
           <h1
             id="about-title"
-            className="font-display text-[clamp(3rem,5vw,4rem)] leading-[0.9] font-black text-sage-deep uppercase font-stretch-expanded"
+            className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[0.9] font-black text-sage-deep uppercase font-stretch-expanded"
           >
             Hello!
           </h1>
-          <p className="text-[0.9375rem] leading-relaxed tracking-wide">
-            I’m Frontend Developer{' '}
+
+          <p className="text-sm sm:text-[0.9375rem] leading-relaxed tracking-wide">
+            I’m a Frontend Engineer{' '}
             <strong className="text-wine">with 3+ years of experience</strong>{' '}
-            specializing in React.js, Next.js, TypeScript, and modern frontend
-            architecture. Experienced in developing scalable banking, fintech,
-            and enterprise applications, with strong skills in performance
-            optimization, API integration, and cross-functional collaboration.
+            building web applications with React, Next.js, and TypeScript,
+            primarily in the banking and finance industry. Currently, I’m part
+            of the Customer Apps squad at <strong>SMS Finance</strong>, where
+            I’ve built Partner Notary and Supplier App from scratch, alongside
+            developing the Help Center module and modernizing legacy UI
+            components at Intools.
+          </p>
+
+          <p className="text-sm sm:text-[0.9375rem] leading-relaxed tracking-wide">
+            Previously, I worked as a Frontend Engineer at{' '}
+            <strong>Bank Sinarmas</strong> and{' '}
+            <strong>Mitra Kasih Perkasa</strong>, building an e-ticketing
+            dashboard and QR ticket scanner. I also take on freelance projects
+            with <strong>Konsultin</strong>. My day-to-day work involves
+            collaborating in agile teams, delivering features through 10-day
+            sprints, reviewing changes via pull requests, and managing builds
+            with Jenkins.
           </p>
         </div>
       </div>
@@ -184,6 +199,9 @@ function AboutPage() {
       </div>
       <div className="xl:col-span-12">
         <SkillsMarquee />
+      </div>
+      <div className="xl:col-span-12">
+        <AboutHighlights />
       </div>
     </div>
   )

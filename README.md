@@ -1,4 +1,4 @@
-# portfolio-2026
+    # portfolio-2026
 
 Personal portfolio website with three pages: **Home**, **About**, and **Blog**. The design lives in Figma; this repository contains the frontend implementation.
 
