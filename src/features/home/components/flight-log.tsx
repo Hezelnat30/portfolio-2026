@@ -22,7 +22,7 @@ const STATUS_BADGE = {
 >
 
 const NAV_BUTTON =
-  'grid size-11 place-items-center rounded-full border-2 border-ink bg-cream focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-wine'
+  'grid size-11 place-items-center rounded-full border-2 border-ink bg-cream focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-wine cursor-pointer'
 
 type TicketCardProps = {
   ticket: Ticket

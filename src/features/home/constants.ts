@@ -42,17 +42,4 @@ export const JOBS: ReadonlyArray<Job> = [
       'MUI → typed Tailwind components',
     ],
   },
-  {
-    id: 'smsf',
-    code: 'SMSF',
-    company: 'SMS Finance',
-    role: 'Frontend Engineer',
-    startedAt: '2026-10',
-    endedAt: null,
-    highlights: [
-      'Internal tools for finance ops',
-      'Supplier portal',
-      'MUI → typed Tailwind components',
-    ],
-  },
 ]
