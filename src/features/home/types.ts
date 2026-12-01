@@ -16,6 +16,5 @@ export type Ticket = Job & {
   pass: string
   from: string
   status: TicketStatus
-  periodLabel: string
   boardedLabel: string
 }

@@ -1,9 +1,9 @@
-import { useRef } from 'react'
-import type { CSSProperties } from 'react'
-import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
-import cn from '@/lib/cn'
 import type { Job, Ticket } from '@/features/home/types'
 import { toTickets } from '@/features/home/utils'
+import cn from '@/lib/cn'
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
+import type { CSSProperties } from 'react'
+import { useRef } from 'react'
 
 const LANDED_TONES = ['bg-rose', 'bg-peach', 'bg-blush'] as const
 
@@ -60,7 +60,7 @@ function TicketCard({ ticket, index }: TicketCardProps) {
           isCurrent ? 'bg-cream' : LANDED_TONES[index % LANDED_TONES.length],
         )}
       >
-        <div className="flex min-w-0 flex-1 flex-col gap-2.5 px-5 py-5 sm:px-5.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-2 px-5 py-5 sm:px-5.5">
           <div className="flex items-center justify-between text-[0.6875rem] font-bold tracking-[0.12em] uppercase">
             <span>Pass · {ticket.pass}</span>
             <span className={cn('rounded-full px-2 py-px', badge.className)}>
@@ -79,11 +79,11 @@ function TicketCard({ ticket, index }: TicketCardProps) {
             </span>
           </h3>
 
-          <p className="text-xs">
-            {ticket.company} · {ticket.role} · {ticket.periodLabel}
+          <p className="text-xs md:text-sm font-medium">
+            {ticket.company} · {ticket.role}
           </p>
 
-          <ul className="list-disc pl-4 text-[0.8125rem] leading-normal">
+          <ul className="list-disc pl-4 text-xs leading-normal">
             {ticket.highlights.map((highlight) => (
               <li key={highlight}>{highlight}</li>
             ))}

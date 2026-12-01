@@ -21,11 +21,6 @@ function parseYearMonth(value: YearMonth) {
   return { year, month }
 }
 
-function toShortPeriod(value: YearMonth) {
-  const { year, month } = parseYearMonth(value)
-  return `${String(month).padStart(2, '0')}.${String(year).slice(-2)}`
-}
-
 function toMonthLabel(value: YearMonth) {
   const { year, month } = parseYearMonth(value)
   return `${MONTHS[month - 1]} ${year}`
@@ -43,9 +38,6 @@ export function toTickets(jobs: ReadonlyArray<Job>): Ticket[] {
       pass: String(index + 1).padStart(2, '0'),
       from: index === 0 ? ORIGIN_CODE : sorted[index - 1].code,
       status: isCurrent ? 'in-flight' : 'landed',
-      periodLabel: `${toShortPeriod(job.startedAt)}–${
-        job.endedAt === null ? 'now' : toShortPeriod(job.endedAt)
-      }`,
       boardedLabel: `${toMonthLabel(job.startedAt)}${isCurrent ? ' → now' : ''}`,
     }
   })
