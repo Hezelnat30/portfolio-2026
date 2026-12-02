@@ -26,7 +26,7 @@ const SOCIAL_LINKS: ReadonlyArray<SocialLink> = [
     id: 'instagram',
     platform: 'instagram',
     label: 'Instagram',
-    href: 'https://instagram.com/USERNAME',
+    href: 'https://instagram.com/justinehezelnat',
   },
   {
     id: 'tiktok',
@@ -66,7 +66,7 @@ function IntroCard() {
             src="/images/about-photo.png"
             revealSrc="/images/about-photo-default.png"
             alt="Justine adjusting his glasses"
-            className="aspect-square"
+            className="aspect-9/10"
           />
           <a
             href="/cv-justine.pdf"
@@ -88,26 +88,31 @@ function IntroCard() {
             Hello!
           </h1>
 
-          <p className="text-sm sm:text-[0.9375rem] leading-relaxed tracking-wide">
-            I’m a Frontend Engineer{' '}
-            <strong className="text-wine">with 3+ years of experience</strong>{' '}
-            building web applications with React, Next.js, and TypeScript,
-            primarily in the banking and finance industry. Currently, I’m part
-            of the Customer Apps squad at <strong>SMS Finance</strong>, where
-            I’ve built Partner Notary and Supplier App from scratch, alongside
-            developing the Help Center module and modernizing legacy UI
-            components at Intools.
+          <p className="text-justify text-sm leading-relaxed tracking-wide hyphens-auto sm:text-base">
+            I’m a Frontend Engineer with{' '}
+            <strong className="text-wine">3+ years of experience</strong>{' '}
+            building web applications using{' '}
+            <strong>React, Next.js, and TypeScript</strong>. I currently work in
+            the <strong>multi-finance industry</strong>, where I focus on
+            developing modern web applications, building scalable frontend
+            architectures, and delivering reliable user experiences. Beyond my
+            professional work, I also take on{' '}
+            <strong>freelance projects</strong> and continuously explore new
+            technologies, software architecture, and better ways to build
+            software.
           </p>
 
-          <p className="text-sm sm:text-[0.9375rem] leading-relaxed tracking-wide">
-            Previously, I worked as a Frontend Engineer at{' '}
-            <strong>Bank Sinarmas</strong> and{' '}
-            <strong>Mitra Kasih Perkasa</strong>, building an e-ticketing
-            dashboard and QR ticket scanner. I also take on freelance projects
-            with <strong>Konsultin</strong>. My day-to-day work involves
-            collaborating in agile teams, delivering features through 10-day
-            sprints, reviewing changes via pull requests, and managing builds
-            with Jenkins.
+          <p className="text-justify text-sm leading-relaxed tracking-wide hyphens-auto sm:text-base">
+            As a Software Engineer, <strong>AI is a valuable partner</strong> in
+            my development workflow, helping me explore ideas, solve problems,
+            and work more efficiently. However,{' '}
+            <strong className="text-wine">
+              strong engineering fundamentals
+            </strong>{' '}
+            remain essential to making the most of these tools. Understanding
+            the code, <strong>evaluating AI-generated solutions</strong>, and
+            making informed technical decisions allow me to build software that
+            is reliable, maintainable, and built with purpose.
           </p>
         </div>
       </div>

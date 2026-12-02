@@ -5,12 +5,12 @@ const GREETINGS = [
   {
     text: 'よっ!',
     className:
-      'top-[16%] left-[2%] text-3xl md:text-4xl revealed:-rotate-12 revealed:delay-75',
+      'top-[16%] left-4 text-3xl md:text-4xl revealed:-rotate-15 revealed:delay-75',
   },
   {
     text: 'ハロー!',
     className:
-      '-top-[4%] right-[2%] text-2xl md:text-3xl revealed:rotate-15 revealed:delay-150',
+      'top-[14%] right-0 sm:right-[-5%] text-2xl md:text-3xl revealed:rotate-20 revealed:delay-150',
   },
   {
     text: 'こんにちは!',
@@ -47,13 +47,11 @@ export default function HoverPhotoCard({
         className,
       )}
     >
-      {/* Card background: full height by default, collapses to the bottom ~half on reveal */}
       <span
         aria-hidden="true"
         className="absolute inset-x-0 top-0 bottom-0 rounded-[1.75rem] border-2 border-ink bg-sage overflow-hidden transition-[top] duration-500 ease-spring revealed:top-[50%] motion-reduce:transition-none"
       />
 
-      {/* Default photo: fully clipped inside the card */}
       <span className="absolute inset-0 [clip-path:inset(2px_round_calc(1.75rem-2px))] transition-opacity duration-200 revealed:opacity-0 motion-reduce:transition-none">
         <img
           src={src}
@@ -62,7 +60,6 @@ export default function HoverPhotoCard({
         />
       </span>
 
-      {/* Hint label: visible only in the default state */}
       <span
         aria-hidden="true"
         className="absolute inset-x-0 bottom-5 text-center font-display text-4xl font-black whitespace-nowrap text-coral uppercase font-stretch-expanded text-shadow-[0_0.6cqi_1.2cqi_rgb(0_0_0/0.25)] transition-[opacity,scale] duration-200 revealed:scale-80 revealed:opacity-0 motion-reduce:transition-none"

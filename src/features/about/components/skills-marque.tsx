@@ -28,7 +28,7 @@ function MarqueeRow({ items, reverse = false }: MarqueeRowProps) {
     <div className="overflow-hidden mask-[linear-gradient(90deg,transparent,#000_8%,#000_92%)]">
       <ul
         className={cn(
-          'flex w-max animate-marquee gap-6 group-hover:[animation-play-state:paused] motion-reduce:animate-none',
+          'flex w-max animate-marquee gap-3 sm:gap-6 group-hover:[animation-play-state:paused] motion-reduce:animate-none',
           reverse && '[animation-direction:reverse]',
         )}
       >
@@ -36,11 +36,11 @@ function MarqueeRow({ items, reverse = false }: MarqueeRowProps) {
           <li
             key={`${skill.label}-${index}`}
             aria-hidden={index >= items.length || undefined}
-            className="flex items-center gap-2.5 rounded-2xl border-2 border-ink bg-cream py-2 pr-4 pl-2 text-[0.9375rem] font-semibold whitespace-nowrap"
+            className="flex items-center gap-2 sm:gap-2.5 rounded-xl sm:rounded-2xl border-2 border-ink bg-cream py-1.5 sm:py-2 pr-3 sm:pr-4 pl-1.5 sm:pl-2 text-xs sm:text-sm font-semibold whitespace-nowrap"
           >
             <span
               aria-hidden="true"
-              className="grid h-7.5 min-w-7.5 place-items-center rounded-full bg-ink px-1 text-[0.625rem] font-bold text-cream"
+              className="grid size-6 sm:size-7.5 min-w-6 sm:min-w-7.5 place-items-center rounded-full bg-ink px-1 text-2xs sm:text-xs font-bold text-cream text-center"
             >
               {skill.short}
             </span>
@@ -58,7 +58,7 @@ export default function SkillsMarquee() {
       aria-labelledby="skills-title"
       className="group grid items-center gap-5 overflow-hidden rounded-[1.75rem] border-2 border-ink bg-wine py-6 lg:grid-cols-[15rem_minmax(0,1fr)]"
     >
-      <div className="flex items-baseline justify-between gap-4 px-6 lg:flex-col lg:justify-start lg:gap-2.5 lg:px-8">
+      <div className="flex items-start sm:items-baseline justify-between gap-4 px-6 lg:flex-col lg:justify-start lg:gap-2.5 lg:px-8">
         <h2
           id="skills-title"
           className="font-display text-2xl leading-[0.95] font-black text-peach uppercase font-stretch-expanded"
@@ -67,7 +67,7 @@ export default function SkillsMarquee() {
           <br />
           ecosystem
         </h2>
-        <p className="text-xs font-semibold tracking-[0.2em] text-blush">
+        <p className="text-xs font-semibold hidden sm:block leading-none tracking-[0.2em] text-blush">
           Since 2024
         </p>
       </div>

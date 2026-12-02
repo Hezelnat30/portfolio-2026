@@ -8,6 +8,8 @@
   --font-clock: 'BBH Hegarty', ui-sans-serif, system-ui, sans-serif;
   --font-jp: 'Dela Gothic One', ui-sans-serif, system-ui, sans-serif;
 
+  --text-2xs: 0.625rem;
+
   /* Eyeballed from the Figma export — verify against Figma once MCP access is back */
   --color-cream: #f4eceb;
   --color-ink: #141414;
