@@ -30,7 +30,7 @@ export default function HeroBanner() {
             width={408}
             height={612}
             fetchPriority="high"
-            className="relative -mb-px block w-full"
+            className="relative -mb-px block w-full md:translate-x-[-5%]"
           />
         </div>
 
