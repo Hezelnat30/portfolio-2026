@@ -144,14 +144,14 @@ export default function FlightLog({ jobs }: FlightLogProps) {
       className="flex min-w-0 flex-col gap-5"
     >
       <div className="flex items-end justify-between gap-4">
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1">
           <h2
             id="flight-log-title"
-            className="font-display text-[clamp(2rem,4vw,2.75rem)] leading-none font-black text-sage-deep uppercase font-stretch-expanded"
+            className="w-fit bg-linear-to-r from-sage-deep to-[#5b8a7f] bg-clip-text text-transparent pb-1 font-display text-[clamp(2rem,4vw,2.75rem)] leading-none font-black uppercase font-stretch-expanded"
           >
             Flight log
           </h2>
-          <p className="text-sm sm:text-[0.9375rem]">
+          <p className="text-sm sm:text-base">
             Every role is a ticket: where I boarded, what I shipped, and where
             I'm flying now.
           </p>

@@ -1,19 +1,21 @@
+import { TECH_ICONS } from '@/components/icons/tech-icons'
+import type { TechIconKey } from '@/components/icons/tech-icons'
 import cn from '@/lib/cn'
 
 type Skill = {
   label: string
-  short: string
+  icon: TechIconKey
 }
 
 const SKILLS: ReadonlyArray<Skill> = [
-  { label: 'Next.js', short: 'Nx' },
-  { label: 'React.js', short: 'Re' },
-  { label: 'TypeScript', short: 'TS' },
-  { label: 'Tailwind CSS', short: 'Tw' },
-  { label: 'Shadcn UI', short: 'Sh' },
-  { label: 'State Management', short: 'St' },
-  { label: 'REST', short: 'API' },
-  { label: 'GraphQL', short: 'GQL' },
+  { label: 'Next.js', icon: 'nextjs' },
+  { label: 'React.js', icon: 'react' },
+  { label: 'TypeScript', icon: 'typescript' },
+  { label: 'Tailwind CSS', icon: 'tailwind' },
+  { label: 'Shadcn UI', icon: 'shadcn' },
+  { label: 'State Management', icon: 'state' },
+  { label: 'REST', icon: 'rest' },
+  { label: 'GraphQL', icon: 'graphql' },
 ]
 
 type MarqueeRowProps = {
@@ -32,21 +34,24 @@ function MarqueeRow({ items, reverse = false }: MarqueeRowProps) {
           reverse && '[animation-direction:reverse]',
         )}
       >
-        {loop.map((skill, index) => (
-          <li
-            key={`${skill.label}-${index}`}
-            aria-hidden={index >= items.length || undefined}
-            className="flex items-center gap-2 sm:gap-2.5 rounded-xl sm:rounded-2xl border-2 border-ink bg-cream py-1.5 sm:py-2 pr-3 sm:pr-4 pl-1.5 sm:pl-2 text-xs sm:text-sm font-semibold whitespace-nowrap"
-          >
-            <span
-              aria-hidden="true"
-              className="grid size-6 sm:size-7.5 min-w-6 sm:min-w-7.5 place-items-center rounded-full bg-ink px-1 text-2xs sm:text-xs font-bold text-cream text-center"
+        {loop.map((skill, index) => {
+          const SkillIcon = TECH_ICONS[skill.icon]
+          return (
+            <li
+              key={`${skill.label}-${index}`}
+              aria-hidden={index >= items.length || undefined}
+              className="flex items-center gap-2 sm:gap-2.5 rounded-xl sm:rounded-2xl border-2 border-ink bg-cream py-1.5 sm:py-2 pr-3 sm:pr-4 pl-1.5 sm:pl-2 text-xs sm:text-sm font-semibold whitespace-nowrap"
             >
-              {skill.short}
-            </span>
-            {skill.label}
-          </li>
-        ))}
+              <span
+                aria-hidden="true"
+                className="grid size-6 sm:size-7.5 place-items-center rounded-full bg-ink text-cream"
+              >
+                <SkillIcon className="size-3.5 sm:size-4.5" stroke={2} />
+              </span>
+              {skill.label}
+            </li>
+          )
+        })}
       </ul>
     </div>
   )

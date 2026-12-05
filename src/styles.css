@@ -10,7 +10,6 @@
 
   --text-2xs: 0.625rem;
 
-  /* Eyeballed from the Figma export — verify against Figma once MCP access is back */
   --color-cream: #f4eceb;
   --color-ink: #141414;
   --color-wine: #a13243;
@@ -23,6 +22,11 @@
   --color-sage-deep: #4f7a71;
   --color-peach: #ffc781;
   --color-rose: #f9c4c4;
+  --color-peach-deep: color-mix(
+    in oklab,
+    var(--color-peach) 70%,
+    var(--color-amber)
+  );
 
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
