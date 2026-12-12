@@ -17,19 +17,26 @@ interface MyRouterContext {
   queryClient: QueryClient
 }
 
+const SITE_URL = 'https://justinehezekiel.my.id'
+const SITE_TITLE = 'Justine — Portfolio'
+const SITE_DESCRIPTION =
+  'Frontend Software Engineer building scalable, performant web apps with React, Next.js, and TypeScript.'
+
 export const Route = createRootRouteWithContext<MyRouterContext>()({
   head: () => ({
     meta: [
-      {
-        charSet: 'utf-8',
-      },
-      {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1',
-      },
-      {
-        title: 'Justine — Portfolio',
-      },
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { title: SITE_TITLE },
+      { name: 'description', content: SITE_DESCRIPTION },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: 'Justine' },
+      { property: 'og:title', content: SITE_TITLE },
+      { property: 'og:description', content: SITE_DESCRIPTION },
+      { property: 'og:image', content: `${SITE_URL}/og.png` },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [
       { rel: 'icon', type: 'image/png', href: '/favicon.png' },

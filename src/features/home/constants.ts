@@ -1,4 +1,4 @@
-import type { Job, Project } from './types'
+import type { Job, Project, Tech } from './types'
 
 export const ORIGIN_CODE = 'UNI'
 
@@ -44,6 +44,18 @@ export const JOBS: ReadonlyArray<Job> = [
   },
 ]
 
+export const TECH = {
+  nextjs: { id: 'nextjs', name: 'Next.js', icon: 'nextjs' },
+  react: { id: 'react', name: 'React', icon: 'react' },
+  vite: { id: 'vite', name: 'Vite', icon: 'vite' },
+  tailwind: { id: 'tailwind', name: 'Tailwind CSS', icon: 'tailwind' },
+  shadcn: { id: 'shadcn', name: 'shadcn/ui', icon: 'shadcn' },
+  go: { id: 'go', name: 'Go', icon: 'go' },
+  laravel: { id: 'laravel', name: 'Laravel', icon: 'laravel' },
+  php: { id: 'php', name: 'PHP', icon: 'php' },
+  postgres: { id: 'postgres', name: 'PostgreSQL', icon: 'postgres' },
+} as const satisfies Record<string, Tech>
+
 export const PROJECTS: ReadonlyArray<Project> = [
   {
     id: 'prj_lms',
@@ -64,17 +76,12 @@ export const PROJECTS: ReadonlyArray<Project> = [
       { id: 'lms-f3', label: 'Classes, notifications and answer review' },
     ],
     techStack: [
-      { id: 'nextjs', name: 'Next.js', icon: 'nextjs', layer: 'frontend' },
-      { id: 'react', name: 'React', icon: 'react', layer: 'frontend' },
-      {
-        id: 'tailwind',
-        name: 'Tailwind CSS',
-        icon: 'tailwind',
-        layer: 'frontend',
-      },
-      { id: 'shadcn', name: 'shadcn/ui', icon: 'shadcn', layer: 'frontend' },
-      { id: 'go', name: 'Go', icon: 'go', layer: 'backend' },
-      { id: 'postgres', name: 'PostgreSQL', icon: 'postgres', layer: 'data' },
+      TECH.nextjs,
+      TECH.go,
+      TECH.postgres,
+      TECH.tailwind,
+      TECH.react,
+      TECH.shadcn,
     ],
   },
   {
@@ -96,24 +103,19 @@ export const PROJECTS: ReadonlyArray<Project> = [
       { id: 'pnp-f3', label: 'Location, WhatsApp and socials in one page' },
     ],
     techStack: [
-      { id: 'vite', name: 'Vite', icon: 'vite', layer: 'frontend' },
-      { id: 'react', name: 'React', icon: 'react', layer: 'frontend' },
-      {
-        id: 'tailwind',
-        name: 'Tailwind CSS',
-        icon: 'tailwind',
-        layer: 'frontend',
-      },
-      { id: 'shadcn', name: 'shadcn/ui', icon: 'shadcn', layer: 'frontend' },
-      { id: 'laravel', name: 'Laravel', icon: 'laravel', layer: 'backend' },
-      { id: 'php', name: 'PHP', icon: 'php', layer: 'backend' },
-      { id: 'postgres', name: 'PostgreSQL', icon: 'postgres', layer: 'data' },
+      TECH.react,
+      TECH.laravel,
+      TECH.postgres,
+      TECH.tailwind,
+      TECH.vite,
+      TECH.shadcn,
+      TECH.php,
     ],
   },
   {
     id: 'prj_prbk',
     slug: 'prbk',
-    year: 2023, // TODO: fill in the real year, e.g. 2024
+    year: 2023,
     tabLabel: 'PRBK',
     category: 'Web app · Community',
     title: 'PRBK attendance',
@@ -131,16 +133,6 @@ export const PROJECTS: ReadonlyArray<Project> = [
         label: 'Dashboard: members, ministry teams, service schedule',
       },
     ],
-    techStack: [
-      {
-        id: 'tailwind',
-        name: 'Tailwind CSS',
-        icon: 'tailwind',
-        layer: 'frontend',
-      },
-      { id: 'laravel', name: 'Laravel', icon: 'laravel', layer: 'backend' },
-      { id: 'php', name: 'PHP', icon: 'php', layer: 'backend' },
-      { id: 'postgres', name: 'PostgreSQL', icon: 'postgres', layer: 'data' },
-    ],
+    techStack: [TECH.laravel, TECH.tailwind, TECH.postgres, TECH.php],
   },
 ]

@@ -10,12 +10,12 @@ import {
 import type { ComponentType } from 'react'
 
 const CARD_BASE =
-  'rounded-3xl border-2 border-ink shadow-[6px_6px_0_var(--color-ink)]'
+  'rounded-3xl border-2 border-ink'
 
 const HEADING =
   'font-display font-black uppercase leading-none font-stretch-expanded'
 
-const EYEBROW = 'text-[0.6875rem] font-bold tracking-[0.12em] uppercase'
+const EYEBROW = 'text-xs font-bold tracking-[0.12em] uppercase'
 
 type WorkflowStep = { label: string; className: string }
 
@@ -109,7 +109,7 @@ function HowIWorkCard() {
                 <span
                   className={cn(
                     EYEBROW,
-                    'rounded-full border-2 px-3.5 py-1.5 text-[0.75rem]',
+                    'rounded-full border-2 px-3.5 py-1.5 text-xs',
                     step.className,
                   )}
                 >
@@ -138,7 +138,7 @@ function HowIWorkCard() {
               aria-hidden="true"
               className={cn(
                 HEADING,
-                'text-5xl leading-[0.75] text-peach tabular-nums sm:text-[3.5rem]',
+                'text-5xl leading-[0.75] text-peach tabular-nums sm:text-6xl',
               )}
             >
               {String(index + 1).padStart(2, '0')}
@@ -179,8 +179,8 @@ function OffKeyboardCard() {
             className="flex flex-col gap-1 rounded-2xl border-2 border-ink bg-cream px-4 py-3.5"
           >
             <p className={cn(EYEBROW, 'text-wine')}>{activity.period}</p>
-            <h3 className="text-[0.9375rem] font-bold">{activity.title}</h3>
-            <p className="text-[0.8125rem] leading-snug">
+            <h3 className="text-base font-bold">{activity.title}</h3>
+            <p className="text-sm leading-snug">
               {activity.description}
             </p>
           </li>
@@ -191,7 +191,7 @@ function OffKeyboardCard() {
         {HOBBIES.map(({ label, icon: Icon }) => (
           <li
             key={label}
-            className="flex items-center gap-2 rounded-full bg-wine px-3.5 py-2 text-[0.8125rem] font-semibold text-white"
+            className="flex items-center gap-2 rounded-full bg-wine px-3.5 py-2 text-sm font-semibold text-white"
           >
             <Icon className="size-4.5" stroke={2} aria-hidden />
             {label}
@@ -225,8 +225,8 @@ function CertifiedCard() {
         <div className="flex flex-col gap-3.5 border-b-2 border-ink px-5 py-5 sm:border-r-2 sm:border-b-0 sm:px-6.5">
           <div className="flex flex-col gap-0.5">
             <h3 className={cn(EYEBROW, 'text-sage-deep')}>Certification</h3>
-            <p className="text-[1.0625rem] font-bold">Frontend Web Developer</p>
-            <p className="text-[0.8125rem]">MSIB × Gamelab Indonesia</p>
+            <p className="text-lg font-bold">Frontend Web Developer</p>
+            <p className="text-sm">MSIB × Gamelab Indonesia</p>
           </div>
           <div className="flex flex-col gap-1.5">
             <h3 className={cn(EYEBROW, 'text-sage-deep')}>Courses</h3>
@@ -234,7 +234,7 @@ function CertifiedCard() {
               {COURSES.map((course) => (
                 <li
                   key={course}
-                  className="rounded-full border-[1.5px] border-ink px-3 py-1 text-[0.8125rem]"
+                  className="rounded-full border-[1.5px] border-ink px-3 py-1 text-sm"
                 >
                   {course}
                 </li>
@@ -251,12 +251,12 @@ function CertifiedCard() {
             >
               <span
                 aria-hidden="true"
-                className={cn(HEADING, 'text-[2.125rem]', language.tone)}
+                className={cn(HEADING, 'text-4xl', language.tone)}
               >
                 {language.code}
               </span>
-              <p className="flex flex-col text-[0.8125rem]">
-                <strong className="text-[0.9375rem]">{language.name}</strong>
+              <p className="flex flex-col text-sm">
+                <strong className="text-base">{language.name}</strong>
                 {language.level}
               </p>
             </li>

@@ -60,6 +60,94 @@
   }
 }
 
+/* Seigaiha wave texture (blog hero panel). */
+@utility seigaiha {
+  --wave: color-mix(in srgb, var(--color-peach) 22%, transparent);
+  background-color: var(--color-sage-deep);
+  background-image:
+    repeating-radial-gradient(
+      circle at 50% 100%,
+      transparent 0 7px,
+      var(--wave) 7px 9px
+    ),
+    repeating-radial-gradient(
+      circle at 50% 100%,
+      transparent 0 7px,
+      var(--wave) 7px 9px
+    );
+  background-size: 48px 24px;
+  background-position:
+    0 0,
+    24px 12px;
+}
+
+/* Blog article body. RTE output is plain HTML, so every element is styled here. */
+@layer components {
+  .article {
+    font-size: var(--text-base);
+    line-height: 1.8;
+
+    @media (width >= 48rem) {
+      font-size: var(--text-lg);
+    }
+
+    & > * + * {
+      margin-top: 1.25em;
+    }
+
+    & strong {
+      font-weight: 600;
+    }
+
+    & a {
+      color: var(--color-wine);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    & h2 {
+      margin-top: 2em;
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 900;
+      font-stretch: 125%;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: var(--color-sage-deep);
+    }
+
+    & blockquote {
+      margin-block: 2em;
+      padding-block: 1rem;
+      border-block: 4px solid var(--color-ink);
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 900;
+      font-stretch: 125%;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--color-wine);
+    }
+
+    & ul,
+    & ol {
+      padding-left: 1.25em;
+    }
+
+    & ul {
+      list-style: disc;
+    }
+
+    & ol {
+      list-style: decimal;
+    }
+
+    & li::marker {
+      color: var(--color-wine);
+    }
+  }
+}
+
 @layer base {
   html {
     scrollbar-gutter: stable;

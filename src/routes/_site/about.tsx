@@ -1,8 +1,10 @@
+import Hanko from '@/components/common/hanko'
 import AboutHighlights from '@/features/about/components/about-highlights'
 import HoverPhotoCard from '@/features/about/components/hover-photo-card'
 import SkillsMarquee from '@/features/about/components/skills-marque'
 import { SOCIAL_ICONS } from '@/features/about/components/social-icons'
 import type { SocialLink } from '@/features/about/constants'
+import { LOCATION } from '@/features/weather/constant'
 import isExternal from '@/lib/is-external'
 import { createFileRoute } from '@tanstack/react-router'
 
@@ -23,30 +25,35 @@ const ICON_PROPS = {
 
 const SOCIAL_LINKS: ReadonlyArray<SocialLink> = [
   {
+    id: 'whatsapp',
+    platform: 'whatsapp',
+    label: 'WhatsApp',
+    href: 'https://wa.me/6287784701457',
+  },
+  {
+    id: 'gmail',
+    platform: 'gmail',
+    label: 'Email',
+    href: 'mailto:justinehezekiel@gmail.com',
+  },
+  {
+    id: 'github',
+    platform: 'github',
+    label: 'GitHub',
+    href: 'https://github.com/Hezelnat30',
+  },
+  {
     id: 'instagram',
     platform: 'instagram',
     label: 'Instagram',
     href: 'https://instagram.com/justinehezelnat',
   },
   {
-    id: 'tiktok',
-    platform: 'tiktok',
-    label: 'TikTok',
-    href: 'https://tiktok.com/@USERNAME',
-  },
-  {
     id: 'linkedin',
     platform: 'linkedin',
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/USERNAME',
+    href: 'https://www.linkedin.com/in/justinehezekiel',
   },
-  {
-    id: 'github',
-    platform: 'github',
-    label: 'GitHub',
-    href: 'https://github.com/USERNAME',
-  },
-  { id: 'phone', platform: 'phone', label: 'Phone', href: 'tel:+62XXXXXXXXXX' },
 ]
 
 function IntroCard() {
@@ -63,15 +70,15 @@ function IntroCard() {
       <div className="grid gap-6 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:gap-9 xl:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">
           <HoverPhotoCard
-            src="/images/about-photo.png"
-            revealSrc="/images/about-photo-default.png"
+            src="/images/about-photo.webp"
+            revealSrc="/images/about-photo-default.webp"
             alt="Justine adjusting his glasses"
             className="aspect-9/10"
           />
           <a
             href="/cv-justine.pdf"
             download
-            className="flex items-center justify-between gap-3 rounded-full border-2 border-ink bg-peach px-5.5 py-3 text-[0.9375rem] font-semibold transition-all hover:bg-amber focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-wine"
+            className="flex items-center justify-between gap-3 rounded-full border-2 border-ink bg-peach px-5.5 py-3 text-base font-semibold transition-all hover:bg-amber focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-wine"
           >
             Download CV
             <svg {...ICON_PROPS} className="size-5">
@@ -83,7 +90,7 @@ function IntroCard() {
         <div className="flex flex-col gap-5">
           <h1
             id="about-title"
-            className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[0.9] font-black text-sage-deep uppercase font-stretch-expanded"
+            className="font-display text-4xl md:text-5xl xl:text-6xl leading-[0.9] font-black text-sage-deep uppercase font-stretch-expanded"
           >
             Hello!
           </h1>
@@ -137,12 +144,12 @@ function EducationCard() {
           <time dateTime="2021-09">Sep 2021</time> –{' '}
           <time dateTime="2024-08">Aug 2024</time>
         </p>
-        <p className="text-[0.9375rem] font-bold tracking-wide">
+        <p className="text-base font-bold tracking-wide">
           Soegijapranata Catholic University
         </p>
         <p className="text-sm tracking-wide">B.Sc. in Information Systems</p>
       </div>
-      <p className="mt-1 self-start rounded-full bg-sage-deep px-4 py-1.5 text-[0.8125rem] text-white">
+      <p className="mt-1 self-start rounded-full bg-sage-deep px-4 py-1.5 text-sm text-white">
         <strong className="mr-2">GPA</strong>3.86
       </p>
     </section>
@@ -157,17 +164,35 @@ function MeetUpCard({ links }: MeetUpCardProps) {
   return (
     <section
       aria-labelledby="meetup-title"
-      className="flex flex-col justify-between gap-5 rounded-[1.75rem] border-2 border-ink bg-peach p-6 sm:p-7"
+      className="relative flex flex-col justify-between gap-5 rounded-[1.75rem] border-2 border-ink bg-peach p-6 sm:p-7"
     >
-      <div>
+      <Hanko className="absolute top-5 right-5 size-12 text-lg [writing-mode:vertical-rl] sm:top-6 sm:right-6">
+        連絡
+      </Hanko>
+
+      <div className="pr-16">
         <h2
           id="meetup-title"
-          className="font-display text-[1.625rem] font-black text-maroon uppercase font-stretch-expanded"
+          className="font-display text-2xl font-black text-maroon uppercase font-stretch-expanded"
         >
           Meet up?
         </h2>
         <p className="mt-1.5 text-sm text-maroon">Let’s work together</p>
       </div>
+
+      {/* Only on xl, where the card stretches to fill the grid row. */}
+      <p className="hidden items-baseline gap-2 leading-none text-maroon xl:flex">
+        <span className="font-mono text-2xs font-bold tracking-[0.2em] text-wine">
+          BASED IN
+        </span>
+        <span className="font-display text-sm font-black uppercase font-stretch-expanded">
+          {LOCATION.city}
+        </span>
+        <span className="font-mono text-2xs font-bold tracking-[0.12em]">
+          · GMT+7
+        </span>
+      </p>
+
       {links.length > 0 && (
         <ul className="flex gap-2.5 md:gap-3 xl:gap-2.5">
           {links.map((link) => (

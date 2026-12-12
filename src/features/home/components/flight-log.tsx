@@ -36,7 +36,7 @@ function TicketCard({ ticket, index }: TicketCardProps) {
 
   return (
     <li className="relative flex w-72 shrink-0 snap-start flex-col gap-3 sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2*1.25rem)/3)]">
-      <p className="flex items-center gap-2 text-[0.6875rem] font-bold tracking-[0.12em] uppercase sm:text-xs">
+      <p className="flex items-center gap-2 text-2xs font-bold tracking-[0.12em] uppercase sm:text-xs">
         <span
           aria-hidden="true"
           className={cn(
@@ -61,7 +61,7 @@ function TicketCard({ ticket, index }: TicketCardProps) {
         )}
       >
         <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-3.5 sm:gap-2.5 sm:p-5">
-          <div className="flex items-center justify-between gap-2 text-[0.5625rem] font-bold tracking-[0.12em] uppercase sm:text-[0.6875rem]">
+          <div className="flex items-center justify-between gap-2 text-2xs font-bold tracking-[0.12em] uppercase sm:text-xs">
             <span className="min-w-0 truncate">{ticket.role}</span>
             <span
               className={cn(
@@ -84,10 +84,10 @@ function TicketCard({ ticket, index }: TicketCardProps) {
             </span>
           </h3>
 
-          <p className="truncate text-[0.6875rem] leading-snug font-semibold sm:text-sm">
+          <p className="truncate text-xs leading-snug font-semibold sm:text-sm">
             {ticket.company}
           </p>
-          <ul className="list-disc space-y-0.5 border-t-2 border-dashed border-ink/25 pt-2 pl-4 text-[0.6875rem] leading-snug sm:text-xs max-sm:min-h-[calc(2lh+0.5rem+2px)] max-sm:[&>li:nth-child(n+2)]:hidden">
+          <ul className="list-disc space-y-0.5 border-t-2 border-dashed border-ink/25 pt-2 pl-4 text-2xs leading-snug sm:text-xs max-sm:min-h-[calc(2lh+0.5rem+2px)] max-sm:[&>li:nth-child(n+2)]:hidden">
             {ticket.highlights.map((highlight) => (
               <li key={highlight}>{highlight}</li>
             ))}
@@ -147,7 +147,7 @@ export default function FlightLog({ jobs }: FlightLogProps) {
         <div className="flex flex-col gap-1">
           <h2
             id="flight-log-title"
-            className="w-fit bg-linear-to-r from-sage-deep to-[#5b8a7f] bg-clip-text text-transparent pb-1 font-display text-[clamp(2rem,4vw,2.75rem)] leading-none font-black uppercase font-stretch-expanded"
+            className="w-fit bg-linear-to-r from-sage-deep to-[#5b8a7f] bg-clip-text text-transparent pb-1 font-display text-3xl md:text-4xl leading-none font-black uppercase font-stretch-expanded"
           >
             Flight log
           </h2>

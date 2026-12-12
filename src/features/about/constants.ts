@@ -10,11 +10,11 @@ export const ICON_PROPS = {
 } as const
 
 export const SOCIAL_PLATFORMS = [
-  'instagram',
-  'tiktok',
-  'linkedin',
+  'whatsapp',
+  'gmail',
   'github',
-  'phone',
+  'instagram',
+  'linkedin',
 ] as const
 
 export type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number]

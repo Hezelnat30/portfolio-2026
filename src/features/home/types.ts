@@ -1,4 +1,4 @@
-import type { TechIconKey } from '@/components/icons/tech-icons'
+import type { TECH_ICONS } from '@/components/icons/tech-icons'
 
 export type YearMonth = `${number}-${number}` // 'YYYY-MM'
 
@@ -12,23 +12,20 @@ export type Job = {
   highlights: ReadonlyArray<string>
 }
 
-export type StackLayer = 'frontend' | 'backend' | 'data'
-
 export type ProjectImage = {
   url: string
   alt: string
 }
 
+export type Tech = {
+  id: string
+  name: string
+  icon: keyof typeof TECH_ICONS
+}
+
 export type ProjectFeature = {
   id: string
   label: string
-}
-
-export type ProjectTech = {
-  id: string
-  name: string
-  icon: TechIconKey
-  layer: StackLayer
 }
 
 // Mirrors the expected GET /projects item shape.
@@ -42,7 +39,7 @@ export type Project = {
   image: ProjectImage
   features: ReadonlyArray<ProjectFeature>
   year: number | null
-  techStack: ReadonlyArray<ProjectTech>
+  techStack: ReadonlyArray<Tech>
 }
 
 export type TicketStatus = 'landed' | 'in-flight'

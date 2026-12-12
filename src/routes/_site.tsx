@@ -69,7 +69,7 @@ function CharacterFigure({ item, isActive }: CharacterFigureProps) {
       </span>
       <span
         className={cn(
-          'relative -mt-3.5 mb-[calc(var(--floor)-0.875rem)] rounded-xl border-2 border-ink bg-maroon px-3.5 py-1.5 font-display text-xs font-black text-coral uppercase font-stretch-expanded transition-colors md:px-4 md:text-[0.8125rem] xl:px-5.5 xl:text-[0.9375rem]',
+          'relative -mt-3.5 mb-[calc(var(--floor)-0.875rem)] rounded-xl border-2 border-ink bg-maroon px-3.5 py-1.5 font-display text-xs font-black text-coral uppercase font-stretch-expanded transition-colors md:px-4 md:text-sm xl:px-5.5 xl:text-base',
           isActive
             ? 'border-amber bg-amber text-maroon shadow-[0_0_16px_rgb(255_173_71/0.6)]'
             : 'group-hover:bg-ink',
@@ -115,10 +115,10 @@ function SiteLayout() {
             className="absolute inset-x-0 bottom-0 -z-10 h-(--floor) border-t-2 border-ink bg-maroon"
           />
           <div className="flex flex-col justify-between gap-2.5 md:pb-[calc(var(--floor)+0.875rem)]">
-            <p className="text-[0.625rem] font-semibold tracking-[0.2em] text-blush uppercase md:text-[0.6875rem] xl:text-xs">
+            <p className="text-2xs font-semibold tracking-[0.2em] text-blush uppercase md:text-xs">
               Frontend Software Engineer
             </p>
-            <p className="font-display text-[2.625rem] leading-[0.88] font-black text-blush uppercase font-stretch-expanded md:text-5xl xl:text-[3.625rem]">
+            <p className="font-display text-4xl leading-[0.88] font-black text-blush uppercase font-stretch-expanded md:text-5xl xl:text-6xl">
               <span className="block">I’m</span>
               <span className="block">Justine</span>
             </p>

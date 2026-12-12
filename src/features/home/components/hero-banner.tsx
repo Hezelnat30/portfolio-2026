@@ -8,7 +8,7 @@ export default function HeroBanner() {
         <div className="flex flex-col gap-6 md:col-start-1 md:row-start-1 md:self-end xl:self-stretch xl:justify-between xl:pb-16">
           <h1
             id="hero-title"
-            className="font-display text-[clamp(2.25rem,3.6vw,4rem)] leading-[0.9] font-black uppercase font-stretch-expanded"
+            className="font-display text-4xl lg:text-5xl 2xl:text-6xl leading-[0.9] font-black uppercase font-stretch-expanded"
           >
             <span className="block text-wine">Frontend</span>
             <span className="block text-sage">Software Engineer</span>
@@ -25,7 +25,7 @@ export default function HeroBanner() {
             className="absolute bottom-0 left-1/2 -z-10 aspect-square w-full scale-150 -translate-x-1/2 rounded-full bg-rose xl:scale-175"
           />
           <img
-            src="/images/hero-photo.png"
+            src="/images/hero-photo.webp"
             alt="Justine with his arms crossed"
             width={408}
             height={612}
@@ -35,7 +35,7 @@ export default function HeroBanner() {
         </div>
 
         <div className="flex flex-col gap-6 md:col-start-1 md:row-start-2 md:self-start md:pb-10 xl:col-start-3 xl:row-start-1 xl:self-stretch xl:justify-between xl:pb-16">
-          <p className="font-display text-[clamp(1.5rem,2.6vw,2.5rem)] leading-[0.95] font-black text-sage uppercase font-stretch-expanded">
+          <p className="font-display text-2xl lg:text-3xl 2xl:text-4xl leading-[0.95] font-black text-sage uppercase font-stretch-expanded">
             Building scalable performant &amp; intuitive web, web apps
           </p>
           <p className="max-w-sm text-sm leading-snug tracking-[0.15em]">
