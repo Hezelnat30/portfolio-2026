@@ -89,7 +89,7 @@ function CharacterNav() {
           <li key={item.label}>
             <Link
               to={item.to}
-              activeOptions={{ exact: item.to === '/' }}
+              activeOptions={{ exact: item.to === '/', includeSearch: false }}
               className="group relative flex flex-col items-center rounded-xl opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blush data-[status=active]:opacity-100"
             >
               {({ isActive }) => (
